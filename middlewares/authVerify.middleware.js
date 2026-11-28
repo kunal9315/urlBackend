@@ -7,7 +7,7 @@ export default async function authVerifyMiddleware(req, res, next) {
       ? bearerHeader.slice(7).trim()
       : null;
 
-  const token = req.cookies?.token || bearerToken;
+  const token = bearerToken || req.cookies?.token;
 
   if (!token) {
     return next();
