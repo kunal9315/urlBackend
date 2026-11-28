@@ -90,7 +90,13 @@ export const handelLogin = async (req, res) => {
       });
     }
 
-    const user = await User.findOne({ email: normalizedEmail });
+    let user = await User.findOne({ email: normalizedEmail });
+    if (!user) {
+      const escapedEmail = normalizedEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      user = await User.findOne({
+        email: { $regex: `^${escapedEmail}$`, $options: "i" },
+      });
+    }
     if (!user) {
       return res
         .status(400)
